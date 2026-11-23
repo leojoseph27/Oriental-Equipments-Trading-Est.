@@ -61,12 +61,9 @@
     </div>
 
     <div class="cw-item">
-      <button type="button" class="cw-btn cw-btn-wa" id="cw-wa-btn" aria-expanded="false" aria-controls="cw-fly-wa" aria-label="Chat with us on WhatsApp">
+      <button type="button" class="cw-btn cw-btn-wa" id="cw-wa-btn" aria-expanded="false" aria-controls="cw-wa-panel" aria-haspopup="dialog" aria-label="Send us a WhatsApp enquiry">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
       </button>
-      <div class="cw-fly" id="cw-fly-wa" role="menu" aria-label="WhatsApp option">
-        <a role="menuitem" href="https://wa.me/966580208504" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
-      </div>
     </div>
 
     <div class="cw-item">
@@ -135,6 +132,72 @@
       </button>
     </form>
   </div>
+
+  <!-- WhatsApp enquiry sheet: same sheet behaviour as the email form, but the
+       submission is formatted and handed to wa.me. Mobile: bottom sheet,
+       desktop: floating panel. -->
+  <div class="cw-backdrop" id="cw-wa-backdrop" hidden></div>
+  <div class="cw-mail cw-wa" id="cw-wa-panel" role="dialog" aria-modal="true" aria-labelledby="cw-wa-title" hidden>
+    <div class="cw-mail-grip" aria-hidden="true"></div>
+    <div class="cw-mail-head">
+      <span class="cw-mail-icon cw-wa-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+      </span>
+      <div>
+        <h2 id="cw-wa-title">WhatsApp Enquiry</h2>
+        <p>Fill in your details — we'll open WhatsApp with your enquiry ready to send.</p>
+      </div>
+      <button type="button" class="cw-close" id="cw-wa-close" aria-label="Close the WhatsApp enquiry form">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <form id="cw-wa-form" novalidate>
+      <div class="cw-field">
+        <label for="cww-name">Name <span aria-hidden="true">*</span></label>
+        <input type="text" id="cww-name" name="name" autocomplete="name" required maxlength="120" />
+        <p class="cw-err" id="cww-name-err" hidden></p>
+      </div>
+      <div class="cw-field">
+        <label for="cww-phone">Phone number <span aria-hidden="true">*</span></label>
+        <div class="cw-phone">
+          <label class="cw-visually-hidden" for="cww-code">Country calling code</label>
+          <select id="cww-code" name="code">
+            <option value="+966" selected>+966</option>
+            <option value="+971">+971</option>
+            <option value="+965">+965</option>
+            <option value="+973">+973</option>
+            <option value="+974">+974</option>
+            <option value="+968">+968</option>
+            <option value="+20">+20</option>
+            <option value="+91">+91</option>
+            <option value="+44">+44</option>
+            <option value="+1">+1</option>
+          </select>
+          <input type="tel" id="cww-phone" name="phone" autocomplete="tel-national" inputmode="tel" required maxlength="20" aria-describedby="cww-code" />
+        </div>
+        <p class="cw-err" id="cww-phone-err" hidden></p>
+      </div>
+      <div class="cw-field">
+        <label for="cww-company">Company name</label>
+        <input type="text" id="cww-company" name="company" autocomplete="organization" maxlength="150" />
+      </div>
+      <div class="cw-field">
+        <label for="cww-email">Email <span aria-hidden="true">*</span></label>
+        <input type="email" id="cww-email" name="email" autocomplete="email" required maxlength="200" />
+        <p class="cw-err" id="cww-email-err" hidden></p>
+      </div>
+      <div class="cw-field">
+        <label for="cww-message">Message <span aria-hidden="true">*</span></label>
+        <textarea id="cww-message" name="message" rows="4" maxlength="1500"></textarea>
+        <p class="cw-err" id="cww-message-err" hidden></p>
+      </div>
+      <div id="cww-status" role="status" hidden></div>
+      <button type="submit" class="cw-submit cw-submit-wa" id="cww-submit">
+        Send on WhatsApp
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+      </button>
+    </form>
+  </div>
 </div>
 
 <style>
@@ -186,6 +249,18 @@
     border-radius: 12px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
     padding: 6px;
+  }
+  /* Invisible hover bridge: extends the flyout's interactive area over the
+     10px gap so the pointer never leaves the .cw-item hover/focus-within
+     region while travelling from the button into the popup. */
+  .cw-fly::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    bottom: -12px;
+    right: -14px;
+    width: 16px;
+    background: transparent;
   }
   .cw-fly a, .cw-fly button {
     display: flex;
@@ -369,6 +444,13 @@
     @keyframes cw-slide-up { from { transform: translateY(40px); opacity: 0; } }
   }
 
+  /* ----- WhatsApp enquiry sheet: reuse the email sheet chrome with WA green ----- */
+  .cw-wa { border-top-color: #25d366; }
+  .cw-wa-icon { background: #25d366; }
+  .cw-submit-wa { background: #25d366; color: #0b3d20; }
+  .cw-submit-wa:hover { background: #1fb958; color: #0b3d20; }
+  .cw-submit-wa:focus-visible { outline-color: #25d366; }
+
   /* mobile: full-width bottom sheet */
   @media (max-width: 620px) {
     .cw-backdrop[hidden] { display: none; }
@@ -451,11 +533,135 @@
   document.getElementById('cw-callback')!.addEventListener('click', openPanel);
 
   waBtn.addEventListener('click', () => {
-    const item = waBtn.closest('.cw-item') as HTMLElement;
-    if (canHover) { window.open('https://wa.me/966580208504', '_blank', 'noopener'); return; }
-    const open = !item.classList.contains('open');
+    openWaSheet();
+  });
+
+  // ----- WhatsApp enquiry sheet -----
+  const WHATSAPP_NUMBER = '966580208504'; // wa.me destination, digits only
+  const waPanel = document.getElementById('cw-wa-panel')!;
+  const waBackdrop = document.getElementById('cw-wa-backdrop')!;
+  const waClose = document.getElementById('cw-wa-close')!;
+  const waForm = document.getElementById('cw-wa-form') as HTMLFormElement;
+  const waStatus = document.getElementById('cww-status')!;
+  const waSubmitBtn = document.getElementById('cww-submit') as HTMLButtonElement;
+  const waFields = {
+    name: document.getElementById('cww-name') as HTMLInputElement,
+    phone: document.getElementById('cww-phone') as HTMLInputElement,
+    email: document.getElementById('cww-email') as HTMLInputElement,
+    message: document.getElementById('cww-message') as HTMLTextAreaElement,
+  };
+
+  function openWaSheet() {
     closeAllFlyouts();
-    setOpen(item, open);
+    waBackdrop.hidden = false;
+    waPanel.hidden = false;
+    waBtn.setAttribute('aria-expanded', 'true');
+    waClose.focus();
+  }
+  function closeWaSheet() {
+    waBackdrop.hidden = true;
+    waPanel.hidden = true;
+    waBtn.setAttribute('aria-expanded', 'false');
+    waBtn.focus();
+  }
+  waClose.addEventListener('click', closeWaSheet);
+  // outside tap closes only when nothing has been typed, so entered data is
+  // never discarded without warning
+  waBackdrop.addEventListener('click', () => {
+    const hasInput = Object.values(waFields).some((f) => f.value.trim());
+    if (!hasInput) closeWaSheet();
+  });
+
+  function validateWa(id: keyof typeof waFields): string {
+    const v = waFields[id].value.trim();
+    if (!v) return 'This field is required.';
+    if (id === 'email' && !EMAIL_RE.test(v)) return 'Enter a valid email address.';
+    if (id === 'phone' && !CWM_PHONE_RE.test(v)) return 'Enter a valid phone number (digits, spaces, + ( ) - only).';
+    return '';
+  }
+  function showWaError(id: keyof typeof waFields, msg: string) {
+    const input = waFields[id];
+    const errEl = document.getElementById(`cww-${id}-err`);
+    if (!errEl) return;
+    if (msg) {
+      input.setAttribute('aria-invalid', 'true');
+      errEl.textContent = msg;
+      errEl.hidden = false;
+    } else {
+      input.removeAttribute('aria-invalid');
+      errEl.hidden = true;
+    }
+  }
+
+  waForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    waStatus.hidden = true;
+    let firstBad: HTMLElement | null = null;
+    (Object.keys(waFields) as (keyof typeof waFields)[]).forEach((id) => {
+      const msg = validateWa(id);
+      showWaError(id, msg);
+      if (msg && !firstBad) firstBad = waFields[id];
+    });
+    if (firstBad) { (firstBad as HTMLElement).focus(); return; }
+
+    const fullPhone = `${(document.getElementById('cww-code') as HTMLSelectElement).value} ${waFields.phone.value.trim()}`;
+    const company = (document.getElementById('cww-company') as HTMLInputElement).value.trim();
+
+    // Formatted, headed message handed to wa.me
+    const lines = [
+      '*New Enquiry — Oriental Equipments Trading Est.*',
+      '',
+      `*Name:* ${waFields.name.value.trim()}`,
+      `*Phone:* ${fullPhone}`,
+      company && `*Company:* ${company}`,
+      `*Email:* ${waFields.email.value.trim()}`,
+      '',
+      '*Message:*',
+      waFields.message.value.trim(),
+    ].filter((l) => l !== false && l !== null && l !== undefined) as string[];
+    const text = lines.join('\n');
+
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    closeWaSheet();
+    waForm.reset();
+  });
+
+  (Object.keys(waFields) as (keyof typeof waFields)[]).forEach((id) => {
+    waFields[id].addEventListener('input', () => {
+      if (waFields[id].getAttribute('aria-invalid') === 'true') showWaError(id, validateWa(id));
+    });
+  });
+
+  // On hover-capable pointers CSS keeps the flyout open while the pointer is
+  // anywhere inside .cw-item (button + bridge + popup form one continuous
+  // area). JS only keeps aria-expanded in sync and closes siblings so exactly
+  // one popup is open at a time without any aggressive timeout. The email
+  // item has no flyout (it opens the dialog), so it is excluded from this sync.
+  const flyItems = items.filter((it) => it.querySelector('.cw-fly'));
+  if (canHover) {
+    flyItems.forEach((it) => {
+      it.addEventListener('mouseenter', () => {
+        closeAllFlyouts(it);
+        setOpen(it, true);
+      });
+      it.addEventListener('mouseleave', () => {
+        if (!it.contains(document.activeElement)) setOpen(it, false);
+      });
+    });
+  }
+  // keep aria-expanded truthful for keyboard users (focus-within shows the flyout)
+  flyItems.forEach((it) => {
+    const btn = it.querySelector('button')!;
+    it.addEventListener('focusin', () => { closeAllFlyouts(it); btn.setAttribute('aria-expanded', 'true'); });
+    it.addEventListener('focusout', () => { if (!it.contains(document.activeElement)) setOpen(it, false); });
+  });
+
+  // selecting an option performs its action and closes its popup
+  widget.querySelectorAll('.cw-fly a, .cw-fly button').forEach((el) => {
+    el.addEventListener('click', () => {
+      const item = el.closest('.cw-item') as HTMLElement | null;
+      if (item) setOpen(item, false);
+    });
   });
 
   mailBtn.addEventListener('click', () => {
@@ -572,6 +778,7 @@
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (!mailPanel.hidden) closeMailSheet();
+    else if (!waPanel.hidden) closeWaSheet();
     else if (!panel.hidden) closePanel();
     else closeAllFlyouts();
   });

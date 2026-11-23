@@ -1,0 +1,287 @@
+---
+// WhyChooseUs — dark industrial hero ("Why Choose Us?") with a welding photo on
+// the right and six white feature cards overlapping the hero's bottom edge.
+// Sits directly above the Contact & Enquiries section on the homepage.
+import FeatureIcon from "./FeatureIcon.astro";
+
+const cards = [
+  {
+    icon: "award",
+    title: "Quality Products",
+    text: "We focus on supplying quality welding consumables, equipment, and accessories from recognised brands to meet diverse industrial requirements.",
+  },
+  {
+    icon: "package",
+    title: "Wide Product Range",
+    text: "From welding electrodes and filler wires to machines, abrasives, chemicals, and safety equipment, we offer a comprehensive range under one roof.",
+  },
+  {
+    icon: "calendar",
+    title: "Industry Experience",
+    text: "Established in 2012, we understand the requirements of welding professionals, fabrication workshops, contractors, and industrial customers.",
+  },
+  {
+    icon: "users",
+    title: "Customer focused Approach",
+    text: "We value every customer and strive to provide responsive assistance, product information, and solutions that suit their requirements.",
+  },
+  {
+    icon: "headset",
+    title: "Dedicated Customer Support",
+    text: "Our team assists customers with product selection, technical specifications, availability enquiries, and quotations.",
+  },
+  {
+    icon: "truck",
+    title: "Retail & Bulk Supply",
+    text: "We cater to individual customers, workshops, contractors, and businesses with different purchasing and supply requirements.",
+  },
+];
+---
+
+<section class="wcu" aria-labelledby="wcu-heading">
+  <div class="wcu-hero">
+    <div class="wcu-hero-media" aria-hidden="true"></div>
+    <div class="container wcu-hero-inner">
+      <div class="wcu-copy">
+        <h2 id="wcu-heading">Why Choose Us?</h2>
+        <p class="wcu-sub">Your Reliable Partner for Welding Products &amp; Industrial Solutions</p>
+        <p class="wcu-intro">
+          At Oriental Equipments, we understand the importance of quality products and
+          dependable service in every welding and fabrication operation. Since 2012, we
+          have been committed to supplying a comprehensive range of welding products and
+          industrial supplies while building lasting relationships with our customers.
+          Our focus is to make sourcing the right products easier, more convenient, and
+          reliable.
+        </p>
+      </div>
+      <div class="wcu-photo">
+        <img
+          src="/images/hero/hero-grinder.webp"
+          srcset="/images/hero/hero-grinder-m.webp 960w, /images/hero/hero-grinder.webp 1724w"
+          sizes="(max-width: 900px) 100vw, 50vw"
+          alt="Welder in full protective gear working steel in a dark industrial workshop, sparks flying"
+          width="1724" height="912" loading="lazy" decoding="async"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="container wcu-cards-wrap">
+    <ul class="wcu-cards" role="list">
+      {cards.map((c) => (
+        <li class="wcu-card">
+          <span class="wcu-icon" aria-hidden="true"><FeatureIcon icon={c.icon} /></span>
+          <h3>{c.title}</h3>
+          <p>{c.text}</p>
+        </li>
+      ))}
+      </ul>
+  </div>
+
+  <!-- Curved burgundy transition into the light Contact section -->
+  <div class="wcu-curve" aria-hidden="true">
+    <svg viewBox="0 0 1440 130" preserveAspectRatio="none" focusable="false">
+      <defs>
+        <linearGradient id="wcu-curve-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#b82020" stop-opacity="0.85" />
+          <stop offset="1" stop-color="#b82020" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="wcu-curve-line" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#8e1a12" stop-opacity="0.15" />
+          <stop offset="0.5" stop-color="#b82020" stop-opacity="0.7" />
+          <stop offset="1" stop-color="#8e1a12" stop-opacity="0.15" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M0,84 C260,26 520,116 800,74 C1060,36 1260,96 1440,54 L1440,130 L0,130 Z"
+        fill="url(#wcu-curve-fill)" />
+      <path
+        d="M0,84 C260,26 520,116 800,74 C1060,36 1260,96 1440,54"
+        fill="none" stroke="url(#wcu-curve-line)" stroke-width="2" />
+    </svg>
+  </div>
+</section>
+
+<style>
+  .wcu { margin-top: var(--space-10); }
+
+  /* ---- Dark hero ---- */
+  .wcu-hero {
+    position: relative;
+    background: linear-gradient(135deg, #17181a 0%, #26272b 55%, #1c1d21 100%);
+    color: #fff;
+    overflow: hidden;
+  }
+  /* red diagonal accent on the left edge */
+  .wcu-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 220px;
+    background: linear-gradient(115deg, var(--red-brand) 0%, transparent 100%);
+    clip-path: polygon(0 0, 90px 0, 220px 100%, 0 100%);
+    opacity: 0.85;
+  }
+  .wcu-hero-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-8);
+    padding-top: var(--space-10);
+    padding-bottom: calc(var(--space-10) + 120px); /* room for card overlap */
+  }
+  /* Bottom-only blend: the straight hero edge dissolves into the page paper
+     colour so the ending reads as a soft curve (the burgundy swash below the
+     cards completes the transition). The TOP edge stays crisp and defined. */
+  .wcu-hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 190px;
+    background: linear-gradient(to bottom, rgba(244, 243, 241, 0) 0%, var(--paper) 92%);
+    pointer-events: none;
+  }
+  .wcu-copy { max-width: 56ch; }
+  .wcu-copy h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0 0 var(--space-3);
+  }
+  .wcu-sub {
+    position: relative;
+    font-size: clamp(15px, 1.6vw, 19px);
+    font-weight: 600;
+    color: #e8e6e4;
+    margin: 0 0 var(--space-3);
+    padding-bottom: var(--space-3);
+  }
+  /* burgundy underline beneath the subtitle */
+  .wcu-sub::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 72px;
+    height: 4px;
+    border-radius: var(--radius-pill);
+    background: var(--red-brand);
+  }
+  .wcu-intro {
+    color: #b9b6b3;
+    font-size: 15px;
+    line-height: 1.75;
+    margin: 0;
+  }
+  .wcu-photo {
+    position: relative;
+    border-radius: var(--radius-panel);
+    overflow: hidden;
+  }
+  .wcu-photo img {
+    width: 100%;
+    height: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: var(--radius-panel);
+  }
+  /* blend the photo into the dark background */
+  .wcu-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to right, rgba(23, 24, 26, 0.55) 0%, rgba(23, 24, 26, 0) 45%),
+      linear-gradient(to top, rgba(23, 24, 26, 0.55) 0%, rgba(23, 24, 26, 0) 40%),
+      linear-gradient(to left, rgba(23, 24, 26, 0.25) 0%, rgba(23, 24, 26, 0) 30%);
+    pointer-events: none;
+  }
+
+  /* ---- Overlapping feature cards ---- */
+  .wcu-cards-wrap {
+    position: relative;
+    z-index: 1;
+    margin-top: -120px;
+  }
+  .wcu-cards {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-4);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .wcu-card {
+    background: var(--paper-card);
+    border-radius: var(--radius-card);
+    border-bottom: 3px solid var(--red-brand);
+    box-shadow: var(--shadow-card);
+    padding: var(--space-5) var(--space-4);
+    text-align: center;
+  }
+  .wcu-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #fbe9e7;
+    margin-bottom: var(--space-3);
+  }
+  /* recolour the shared Lucide icons from brand green to burgundy */
+  .wcu-icon :global(.feature-icon) { color: var(--red-brand); }
+  .wcu-card h3 {
+    font-family: var(--font-heading);
+    color: var(--red-brand);
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0 0 var(--space-2);
+  }
+  .wcu-card p {
+    color: var(--ink-secondary);
+    font-size: 12.5px;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ---- Curved bottom transition ---- */
+  .wcu-curve {
+    display: block;
+    height: 110px;
+    margin-top: calc(-1 * var(--space-6)); /* tuck under the card shadows */
+  }
+  .wcu-curve svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 1200px) {
+    .wcu-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 900px) {
+    .wcu-hero::before { width: 120px; clip-path: polygon(0 0, 40px 0, 120px 100%, 0 100%); }
+    .wcu-hero-inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      padding-top: var(--space-8);
+      padding-bottom: var(--space-8);
+    }
+    .wcu-photo { order: -1; }
+    .wcu-photo img { max-height: 300px; }
+    /* no overlap on smaller screens — cards flow normally below the hero */
+    .wcu-cards-wrap { margin-top: calc(-1 * var(--space-6)); }
+    .wcu-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wcu-curve { height: 70px; }
+  }
+  @media (max-width: 560px) {
+    .wcu-cards { grid-template-columns: 1fr; }
+  }
+</style>

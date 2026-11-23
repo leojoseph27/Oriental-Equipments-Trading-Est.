@@ -50,7 +50,14 @@ const isActive = (href: string) =>
   /* desktop: tighter, single-row distribution (mobile header is redefined in
      the ≤900px block below and is unaffected by these overrides) */
   @media (min-width: 901px) {
-    .bar { gap: 14px; padding-inline: 14px; }
+    /* Reduced left padding so the branding group sits further left; the
+       right padding (and everything after it) is unchanged. */
+    .bar { gap: 14px; padding-left: 6px; padding-right: 14px; }
+    /* Desktop only: pull the branding group out past the centered container
+       so it hugs the viewport's left edge (~20px of breathing room). The min()
+       caps it at the container-padding position on narrower desktop widths.
+       Layout to the right is unaffected — .brand keeps margin-right:auto. */
+    .brand { margin-left: min(calc((100vw - 1200px) / -2 + 22px), 0px); }
     .desktop-nav { gap: 16px; }
     .desktop-nav a { font-size: 14.5px; white-space: nowrap; }
     .cta { font-size: 13.5px; padding: 9px 18px; white-space: nowrap; }
@@ -76,7 +83,8 @@ const isActive = (href: string) =>
   }
   .cta:hover { background: var(--red-deep); color: #fff; box-shadow: var(--shadow-btn-hover); }
   .cta:active { box-shadow: var(--shadow-btn-active); }
-  .vision-badge { height: 44px; width: auto; object-fit: contain; flex: none; border-radius: 0; }
+  /* 44px → 52.8px (+20%); width stays auto so the 3:2 aspect ratio holds. */
+  .vision-badge { height: 52.8px; width: auto; object-fit: contain; flex: none; border-radius: 0; }
   .menu-btn { display: none; width: 44px; height: 44px; padding: 0; margin-left: -10px; background: transparent;
     border: 0; color: #111; cursor: pointer; -webkit-tap-highlight-color: transparent;
     transition: opacity var(--dur-fast) var(--ease-standard); }
@@ -112,7 +120,8 @@ const isActive = (href: string) =>
       transition: height 350ms cubic-bezier(0.4, 0, 0.2, 1),
         opacity 350ms cubic-bezier(0.4, 0, 0.2, 1);
     }
-    .bar > .vision-badge { display: block; height: 34px; margin: 0; }
+    /* 34px → 40.8px (+20%); still inside the 68px Row 2. */
+    .bar > .vision-badge { display: block; height: 40.8px; margin: 0; }
     .bar > .menu-btn { margin: 0 0 0 -10px; }
     /* Menu on the left, badge on the right (visual order only; DOM unchanged). */
     .bar-row2 > .menu-btn { order: -1; }

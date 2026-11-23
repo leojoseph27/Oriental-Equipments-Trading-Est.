@@ -1,0 +1,253 @@
+---
+// AboutUs — corporate About Us section: intro + manager's quote panel on the
+// left, storefront photograph on the right, curved burgundy transition at the
+// bottom. Sits directly above the "A Supplier for Critical Welding Work"
+// section on the homepage.
+---
+
+<section class="about" aria-labelledby="about-heading">
+  <div class="container about-inner">
+    <div class="about-head">
+      <h2 id="about-heading">About <span class="accent">Us</span></h2>
+      <p class="about-intro">
+        Oriental Equipments Trading Est. is a trusted supplier of welding products and
+        industrial supplies, serving customers since 2012. With a commitment to quality,
+        reliability, and customer satisfaction, we offer a comprehensive range of welding
+        consumables, equipment, accessories, and safety products to meet the diverse
+        requirements of the welding, fabrication, and industrial sectors.
+      </p>
+    </div>
+
+    <figure class="about-quote">
+        <img
+          class="about-portrait"
+          src="/images/about/manager.webp"
+          alt="Portrait of the manager of Oriental Equipments Trading Est."
+          width="1600" height="1600" loading="lazy" decoding="async"
+        />
+        <figcaption>
+          <blockquote>
+            <div class="qrow qrow-top" aria-hidden="true">
+              <span class="qmark open">&ldquo;</span>
+              <span class="qdivider"></span>
+            </div>
+            <p class="quote-main">Quality Welding Products, Reliable Solutions for Every Welding.</p>
+            <p class="quote-support">
+              We deliver quality products for every welding requirement, with a
+              comprehensive range of welding consumables and equipment, and reliable
+              supplies for fabrication, construction, and industrial applications.
+            </p>
+            <div class="qrow qrow-bottom" aria-hidden="true">
+              <span class="qdivider"></span>
+              <span class="qmark close">&rdquo;</span>
+            </div>
+          </blockquote>
+        </figcaption>
+      </figure>
+
+    <div class="about-photo">
+      <img
+        src="/images/about/storefront.webp"
+        alt="Oriental Equipments Trading Est. storefront in Dammam — Arabic and English signage above the shop entrance"
+        width="1179" height="1334" loading="lazy" decoding="async"
+      />
+    </div>
+  </div>
+
+  <!-- Curved burgundy transition into the next section -->
+  <div class="about-curve" aria-hidden="true">
+    <svg viewBox="0 0 1440 130" preserveAspectRatio="none" focusable="false">
+      <defs>
+        <linearGradient id="about-curve-pink" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f4d7d3" stop-opacity="0.9" />
+          <stop offset="1" stop-color="#f4d7d3" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="about-curve-red" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#b82020" stop-opacity="0.6" />
+          <stop offset="1" stop-color="#b82020" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="about-curve-line" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#8e1a12" stop-opacity="0.15" />
+          <stop offset="0.5" stop-color="#b82020" stop-opacity="0.85" />
+          <stop offset="1" stop-color="#8e1a12" stop-opacity="0.15" />
+        </linearGradient>
+      </defs>
+      <!-- pale-pink back wave -->
+      <path
+        d="M0,58 C260,10 540,104 820,66 C1070,32 1270,92 1440,44 L1440,130 L0,130 Z"
+        fill="url(#about-curve-pink)" />
+      <!-- burgundy front wave -->
+      <path
+        d="M0,86 C300,34 560,118 840,80 C1080,48 1280,104 1440,66 L1440,130 L0,130 Z"
+        fill="url(#about-curve-red)" />
+      <!-- burgundy crest line on the front wave -->
+      <path
+        d="M0,86 C300,34 560,118 840,80 C1080,48 1280,104 1440,66"
+        fill="none" stroke="url(#about-curve-line)" stroke-width="2.5" />
+    </svg>
+  </div>
+</section>
+
+<style>
+  .about { margin-top: var(--space-10); padding-block: var(--space-8) 0; }
+
+  /* Wider than the site container on purpose: ~1250px so the section feels
+     spacious (scoped class out-specifies .container). */
+  .about-inner {
+    max-width: 1250px;
+    display: grid;
+    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+    grid-template-areas:
+      "head photo"
+      "quote photo";
+    grid-template-rows: auto 1fr;
+    gap: 0 clamp(var(--space-8), 4vw, var(--space-12));
+    align-items: start;
+  }
+  .about-head { grid-area: head; }
+  .about-quote { grid-area: quote; align-self: end; }
+  .about-photo { grid-area: photo; }
+
+  /* ---- Left: heading, intro ---- */
+  .about-head h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(34px, 3.8vw, 52px);
+    font-weight: 800;
+    line-height: 1.12;
+    color: var(--ink);
+    margin: 0 0 var(--space-3);
+  }
+  .about-head h2 .accent { color: var(--red-brand); }
+  .about-head h2::after {
+    content: "";
+    display: block;
+    width: 96px;
+    height: 5px;
+    border-radius: var(--radius-pill);
+    background: var(--red-brand);
+    margin-top: var(--space-3);
+  }
+  .about-intro {
+    color: var(--ink);
+    font-size: clamp(16px, 1.35vw, 18px);
+    line-height: 1.6;
+    margin: var(--space-5) 0 var(--space-8);
+  }
+
+  /* Quote panel — portrait overlapping the panel's left edge keeps the
+     message visually connected to the speaker. */
+  .about-quote {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: var(--space-6) var(--space-6) clamp(30px, 2.4vw, 35px) var(--space-8);
+    background: linear-gradient(135deg, #fdf1ef 0%, #fae5e2 100%);
+    border: 1px solid rgba(184, 32, 32, 0.22);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow-card);
+  }
+  .about-portrait {
+    flex: none;
+    width: clamp(120px, 11vw, 152px);
+    height: clamp(120px, 11vw, 152px);
+    margin-left: calc(-1 * (var(--space-8) + 36px)); /* pull out past the panel edge */
+    border-radius: 50%;
+    /* double ring: white inner ring + burgundy outer ring */
+    box-shadow:
+      0 0 0 4px var(--paper-card),
+      0 0 0 7px var(--red-brand),
+      var(--shadow-card);
+    object-fit: cover;
+    object-position: center top;
+    background: var(--paper-card);
+  }
+  .about-quote blockquote { position: relative; margin: 0; }
+
+  /* Quote-mark rows: serif mark + short, subtle divider, top and bottom. */
+  .qrow { display: flex; align-items: center; gap: var(--space-4); }
+  .qrow-top { margin-bottom: var(--space-2); }
+  .qrow-bottom { margin-top: var(--space-1); }
+  .qmark {
+    font-family: Georgia, "Playfair Display", "Times New Roman", serif;
+    font-size: clamp(44px, 4.4vw, 62px);
+    font-weight: 700;
+    line-height: 0.9;
+    color: var(--red-brand);
+    flex: none;
+  }
+  .qmark.open { line-height: 0.35; }
+  .qdivider {
+    flex: 0 1 160px; /* short decorative line, aligned with the text area */
+    height: 1px;
+    background: linear-gradient(to right,
+      rgba(184, 32, 32, 0.35) 0%, rgba(184, 32, 32, 0.06) 100%);
+  }
+  .qrow-bottom { justify-content: flex-end; }
+  .qrow-bottom .qdivider {
+    background: linear-gradient(to left,
+      rgba(184, 32, 32, 0.35) 0%, rgba(184, 32, 32, 0.06) 100%);
+  }
+  .quote-main {
+    font-family: var(--font-heading);
+    color: var(--red-brand);
+    font-size: clamp(19px, 2vw, 26px);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.4;
+    margin: 0 0 var(--space-4);
+  }
+  .quote-support {
+    color: var(--ink);
+    font-size: clamp(15px, 1.2vw, 16.5px);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* ---- Right: storefront ---- */
+  .about-photo {
+    position: sticky;
+    top: 96px;
+  }
+  .about-photo img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-panel);
+    border: 3px solid var(--paper-card);
+    box-shadow: var(--shadow-card);
+    object-fit: cover;
+  }
+
+  /* ---- Curved bottom transition: layered burgundy + pale-pink wave ---- */
+  .about-curve {
+    display: block;
+    height: 130px;
+    margin-top: calc(-1 * var(--space-4));
+  }
+  .about-curve svg { display: block; width: 100%; height: 100%; }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 1150px) {
+    .about-inner { gap: var(--space-8); }
+  }
+  @media (max-width: 900px) {
+    /* Stack: intro → photo → quote (natural DOM order via grid areas). */
+    .about-inner {
+      grid-template-columns: 1fr;
+      grid-template-areas: "head" "photo" "quote";
+      gap: var(--space-6) 0;
+    }
+    .about-photo { position: static; }
+    .about-photo img { max-height: 400px; }
+    .about-quote { flex-direction: row; align-items: flex-start; flex-wrap: wrap;
+      padding: var(--space-6) var(--space-5); gap: var(--space-4); }
+    .about-portrait { margin-left: 0; width: 128px; height: 128px; }
+    .about-quote blockquote { flex: 1 1 0; min-width: 220px; }
+    .qmark { font-size: 48px; }
+    .qdivider { height: 1px; }
+    .about-curve { height: 80px; }
+  }
+</style>

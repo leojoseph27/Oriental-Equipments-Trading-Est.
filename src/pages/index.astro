@@ -6,6 +6,8 @@ import VisionMission from "../components/VisionMission.astro";
 import CategoryIndex from "../components/CategoryIndex.astro";
 import IndustryGrid from "../components/IndustryGrid.astro";
 import BrandGrid from "../components/BrandGrid.astro";
+import WhyChooseUs from "../components/WhyChooseUs.astro";
+import AboutUs from "../components/AboutUs.astro";
 import CatalogueReader from "../components/CatalogueReader.astro";
 import { products } from "../data/catalog";
 ---
@@ -52,7 +54,7 @@ import { products } from "../data/catalog";
       </div>
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="container hero-content">
-        <h1 id="hero-heading">Welding consumables and equipment for Saudi industry</h1>
+        <h1 id="hero-heading">Your Trusted Partner for Welding Products &amp; Industrial Solutions</h1>
         <p class="support">
           Oriental Equipments Trading Est. supplies high-grade welding electrodes,
           wires, fluxes and comprehensive consumables from Dammam, Eastern Province —
@@ -65,6 +67,8 @@ import { products } from "../data/catalog";
         </div>
       </div>
     </section>
+
+    <AboutUs />
 
     <!-- Positioning -->
     <section class="section container positioning" aria-labelledby="positioning-heading" data-reveal>
@@ -112,6 +116,7 @@ import { products } from "../data/catalog";
 
     <IndustryGrid />
     <BrandGrid />
+    <WhyChooseUs />
 
     <!-- Contact -->
     <section class="section container contact" id="contact" data-route="/contact/" aria-labelledby="contact-heading" data-reveal>
