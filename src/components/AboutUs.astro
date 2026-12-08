@@ -1,8 +1,8 @@
 ---
-// AboutUs — corporate About Us section: intro + manager's quote panel on the
-// left, storefront photograph on the right, curved burgundy transition at the
-// bottom. Sits directly above the "A Supplier for Critical Welding Work"
-// section on the homepage.
+// AboutUs — corporate About Us section: intro + highlight panel (heading and
+// bullet points) on the left, storefront photograph on the right, curved
+// burgundy transition at the bottom. Sits directly above the "A Supplier for
+// Critical Welding Work" section on the homepage.
 ---
 
 <section class="about" aria-labelledby="about-heading">
@@ -18,32 +18,14 @@
       </p>
     </div>
 
-    <figure class="about-quote">
-        <img
-          class="about-portrait"
-          src="/images/about/manager.webp"
-          alt="Portrait of the manager of Oriental Equipments Trading Est."
-          width="1600" height="1600" loading="lazy" decoding="async"
-        />
-        <figcaption>
-          <blockquote>
-            <div class="qrow qrow-top" aria-hidden="true">
-              <span class="qmark open">&ldquo;</span>
-              <span class="qdivider"></span>
-            </div>
-            <p class="quote-main">Quality Welding Products, Reliable Solutions for Every Welding.</p>
-            <p class="quote-support">
-              We deliver quality products for every welding requirement, with a
-              comprehensive range of welding consumables and equipment, and reliable
-              supplies for fabrication, construction, and industrial applications.
-            </p>
-            <div class="qrow qrow-bottom" aria-hidden="true">
-              <span class="qdivider"></span>
-              <span class="qmark close">&rdquo;</span>
-            </div>
-          </blockquote>
-        </figcaption>
-      </figure>
+    <div class="about-quote">
+      <h3 class="quote-heading">Quality Welding Products, Reliable Solutions for Every Welding.</h3>
+      <ul class="quote-points">
+        <li>We deliver quality products for every welding requirement.</li>
+        <li>Comprehensive range of welding consumables and equipment.</li>
+        <li>Reliable supplies for fabrication, construction, and industrial applications.</li>
+      </ul>
+    </div>
 
     <div class="about-photo">
       <img
@@ -134,78 +116,25 @@
     margin: var(--space-5) 0 var(--space-8);
   }
 
-  /* Quote panel — portrait overlapping the panel's left edge keeps the
-     message visually connected to the speaker. */
-  .about-quote {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: var(--space-5);
-    height: auto;
-    min-height: 0;
-    margin: 0;
-    padding: var(--space-6) var(--space-6) clamp(30px, 2.4vw, 35px) var(--space-8);
-    background: linear-gradient(135deg, #fdf1ef 0%, #fae5e2 100%);
-    border: 1px solid rgba(184, 32, 32, 0.22);
-    border-radius: var(--radius-panel);
-    box-shadow: var(--shadow-card);
-  }
-  .about-portrait {
-    flex: none;
-    width: clamp(120px, 11vw, 152px);
-    height: clamp(120px, 11vw, 152px);
-    margin-left: calc(-1 * (var(--space-8) + 36px)); /* pull out past the panel edge */
-    border-radius: 50%;
-    /* double ring: white inner ring + burgundy outer ring */
-    box-shadow:
-      0 0 0 4px var(--paper-card),
-      0 0 0 7px var(--red-brand),
-      var(--shadow-card);
-    object-fit: cover;
-    object-position: center top;
-    background: var(--paper-card);
-  }
-  .about-quote blockquote { position: relative; margin: 0; }
-
-  /* Quote-mark rows: serif mark + short, subtle divider, top and bottom. */
-  .qrow { display: flex; align-items: center; gap: var(--space-4); }
-  .qrow-top { margin-bottom: var(--space-2); }
-  .qrow-bottom { margin-top: var(--space-1); }
-  .qmark {
-    font-family: Georgia, "Playfair Display", "Times New Roman", serif;
-    font-size: clamp(44px, 4.4vw, 62px);
-    font-weight: 700;
-    line-height: 0.9;
-    color: var(--red-brand);
-    flex: none;
-  }
-  .qmark.open { line-height: 0.35; }
-  .qdivider {
-    flex: 0 1 160px; /* short decorative line, aligned with the text area */
-    height: 1px;
-    background: linear-gradient(to right,
-      rgba(184, 32, 32, 0.35) 0%, rgba(184, 32, 32, 0.06) 100%);
-  }
-  .qrow-bottom { justify-content: flex-end; }
-  .qrow-bottom .qdivider {
-    background: linear-gradient(to left,
-      rgba(184, 32, 32, 0.35) 0%, rgba(184, 32, 32, 0.06) 100%);
-  }
-  .quote-main {
+  /* Heading + supporting bullet points under the intro — no panel/chrome. */
+  .about-quote { align-self: start; margin: 0; }
+  .quote-heading {
     font-family: var(--font-heading);
     color: var(--red-brand);
     font-size: clamp(19px, 2vw, 26px);
     font-weight: 700;
-    font-style: italic;
     line-height: 1.4;
     margin: 0 0 var(--space-4);
   }
-  .quote-support {
+  .quote-points {
+    margin: 0;
+    padding-left: 1.2em;
     color: var(--ink);
     font-size: clamp(15px, 1.2vw, 16.5px);
     line-height: 1.7;
-    margin: 0;
   }
+  .quote-points li { margin: var(--space-2) 0; }
+  .quote-points li::marker { color: var(--red-brand); }
 
   /* ---- Right: storefront ---- */
   .about-photo {
@@ -242,12 +171,6 @@
     }
     .about-photo { position: static; }
     .about-photo img { max-height: 400px; }
-    .about-quote { flex-direction: row; align-items: flex-start; flex-wrap: wrap;
-      padding: var(--space-6) var(--space-5); gap: var(--space-4); }
-    .about-portrait { margin-left: 0; width: 128px; height: 128px; }
-    .about-quote blockquote { flex: 1 1 0; min-width: 220px; }
-    .qmark { font-size: 48px; }
-    .qdivider { height: 1px; }
     .about-curve { height: 80px; }
   }
 </style>

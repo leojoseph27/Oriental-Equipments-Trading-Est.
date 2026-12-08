@@ -7,8 +7,10 @@
 // on scroll down and returns on scroll up (see the script below). On desktop
 // `.bar-row2` is `display: contents`, so its children behave exactly as
 // direct flex items of `.bar` — the desktop layout is untouched.
+import { categories } from "../data/catalog";
 const nav = [
   { label: 'Home', href: '/' },
+  { label: 'About Us', href: '/about-us/' },
   { label: 'Products', href: '/products/' },
   { label: 'Catalogue', href: '/catalogue/' },
   { label: 'FAQ', href: '/faq/' },
@@ -27,7 +29,24 @@ const isActive = (href: string) =>
       <span class="brand-name">Oriental Equipments<br /> Trading Est.</span>
     </a>
     <nav class="desktop-nav" aria-label="Main">
-      {nav.map((n) => <a href={n.href} aria-current={isActive(n.href) ? "page" : undefined}>{n.label}</a>)}
+      {nav.map((n) =>
+        n.label === 'Products' ? (
+          <div class="nav-item has-dropdown" tabindex="-1">
+            <a href={n.href} aria-current={isActive(n.href) ? "page" : undefined} aria-haspopup="true">{n.label}</a>
+            <div class="dropdown" role="menu" aria-label="Product categories">
+              <ul>
+                {categories.map((c) => (
+                  <li role="none">
+                    <a role="menuitem" href={`/products/${c.slug}/`}>{c.name}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ) : (
+          <a href={n.href} aria-current={isActive(n.href) ? "page" : undefined}>{n.label}</a>
+        )
+      )}
     </nav>
     <a class="cta" href="/contact/">Request a Quote</a>
     <div class="bar-row2">
@@ -47,26 +66,69 @@ const isActive = (href: string) =>
     border-bottom: var(--line-weight) solid var(--line);
   }
   .bar { display: flex; align-items: center; gap: var(--space-5); min-height: 64px; }
-  /* desktop: tighter, single-row distribution (mobile header is redefined in
-     the ≤900px block below and is unaffected by these overrides) */
+  /* Desktop: three-part layout — branding left, nav + quote centre-right,
+     Vision 2030 pinned to the far right. Mobile (≤900px) is redefined in
+     that block below and is unaffected by these overrides. */
   @media (min-width: 901px) {
-    /* Reduced left padding so the branding group sits further left; the
-       right padding (and everything after it) is unchanged. */
-    .bar { gap: 14px; padding-left: 6px; padding-right: 14px; }
-    /* Desktop only: pull the branding group out past the centered container
-       so it hugs the viewport's left edge (~20px of breathing room). The min()
-       caps it at the container-padding position on narrower desktop widths.
-       Layout to the right is unaffected — .brand keeps margin-right:auto. */
-    .brand { margin-left: min(calc((100vw - 1200px) / -2 + 22px), 0px); }
-    .desktop-nav { gap: 16px; }
-    .desktop-nav a { font-size: 14.5px; white-space: nowrap; }
-    .cta { font-size: 13.5px; padding: 9px 18px; white-space: nowrap; }
+    /* NOTE: every selector here is prefixed with .site-header (and img rules
+       with .brand) on purpose — the base rules further down this stylesheet
+       use plain class selectors, so without the extra class the cascade
+       would let the base values win and the desktop sizing would never
+       apply. Mobile (≤900px) redefines everything it needs in its own block
+       below and is unaffected. */
+    /* Reduced left padding so the branding group sits further left; 24px
+       right padding gives the Vision 2030 badge its edge breathing room. */
+    .site-header .bar { gap: 24px; padding-left: 6px; padding-right: 24px; min-height: 82px; }
+    /* One-line company name beside the logo on desktop: drop the markup
+       line-break, never wrap, 16.5px/600. flex-shrink: 0 keeps the whole
+       branding group intact — the nav shrinks its gaps instead, so the name
+       can never bleed into "Home". */
+    .site-header .brand { gap: 12px; flex-shrink: 0; }
+    .site-header .brand-name { font-size: 16.5px; font-weight: 600; white-space: nowrap; }
+    .site-header .brand-name br { display: none; }
+    /* Wide desktop only (≥1200px, when the 1200px container is actually
+       centered with real margins): pull the branding group out past the
+       container so it hugs the viewport's left edge (~20px breathing room).
+       Below 1200px the container already touches the viewport padding, so no
+       pull is needed — and one would clip the right side of the bar. */
+    @media (min-width: 1200px) {
+      .site-header .brand { margin-left: min(calc((100vw - 1200px) / -2 + 22px), 0px); }
+    }
+    /* Nav: 14.5px text with a fluid 18–22px gap. white-space: nowrap keeps
+       every item on one line; the flex row can compress the gap, not the
+       text, so nothing ever overlaps. (Dropdown links keep their own
+       !important 13.5px size from the base rules regardless of the nav font.) */
+    .site-header .desktop-nav { gap: clamp(18px, 1.6vw, 22px); }
+    .site-header .desktop-nav a { font-size: 14.5px; white-space: nowrap; }
+    /* Compact quote button (~46px tall), vertically centred by the flex row.
+       The extra right margin shifts the whole nav + button group leftwards
+       while the Vision 2030 badge stays pinned at the far right (the brand's
+       margin-right:auto absorbs the freed space on its own side). */
+    .site-header .cta { font-size: 13.5px; padding: 12px 22px; white-space: nowrap; margin-right: 48px; }
+    /* Vision 2030 in its own right-aligned slot: 90px width, natural aspect
+       ratio via height:auto — no transforms or fixed margins. */
+    .site-header .vision-badge { width: 90px; height: auto; margin-right: 0; transform: none; }
+    /* Narrow desktop (901–1500px): tighten gaps and step the brand down so
+       all nine nav items + button fit the 1200px container without overlap.
+       The full-size row measures ~1313px of content, so anything narrower
+       than ~1500px (scrollbars eat 15–17px) would overflow the container. */
+    @media (max-width: 1500px) {
+      .site-header .bar { gap: 16px; }
+      .site-header .desktop-nav { gap: 12px; }
+      .site-header .desktop-nav a { font-size: 14px; }
+      .site-header .brand { gap: 10px; }
+      .site-header .brand img { width: 46px; height: 46px; }
+      .site-header .brand-name { font-size: 13.5px; }
+      .site-header .cta { font-size: 13px; padding: 11px 18px; }
+      .site-header .vision-badge { width: 78px; }
+    }
   }
   .bar-row2 { display: contents; }
   .brand { display: flex; align-items: center; gap: var(--space-3); margin-right: auto;
     text-decoration: none; color: var(--ink); }
-  .brand img { width: 60.5px; height: 60.5px; object-fit: contain; border-radius: 0; }
-  .brand-name { font-family: var(--font-heading); font-weight: 600; font-size: 15px;
+  /* Desktop brand sizing (mobile ≤900px overrides both below). */
+  .brand img { width: 60px; height: 60px; object-fit: contain; border-radius: 0; }
+  .brand-name { font-family: var(--font-heading); font-weight: 600; font-size: 19px;
     line-height: 1.15; letter-spacing: 0.02em; text-transform: uppercase; }
   .desktop-nav { display: flex; gap: var(--space-5); }
   .desktop-nav a { color: var(--ink); text-decoration: none; font-size: 16px; font-weight: 500;
@@ -74,6 +136,44 @@ const isActive = (href: string) =>
     transition: color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard); }
   .desktop-nav a:hover { border-bottom-color: var(--red-brand); color: var(--red-deep); }
   .desktop-nav a[aria-current="page"] { border-bottom-color: var(--red-brand); color: var(--red-deep); }
+  /* Products hover dropdown (desktop only). */
+  /* Flex + stretch: makes the wrapper behave exactly like the bare <a>
+     siblings in the nav row, so "Products" sits on the same horizontal
+     line instead of riding a few pixels high. */
+  .nav-item.has-dropdown { position: relative; display: flex; align-items: stretch; }
+  .dropdown {
+    position: absolute; top: 100%; left: 50%; transform: translate(-50%, 6px);
+    min-width: 320px; min-height: 120px; max-height: 340px;
+    background: var(--paper-card); border: var(--line-weight) solid var(--line);
+    border-radius: 10px; box-shadow: var(--shadow-pop, 0 10px 24px rgba(0,0,0,0.12));
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity var(--dur-fast) var(--ease-standard),
+      transform var(--dur-fast) var(--ease-standard), visibility 0s linear var(--dur-fast);
+    z-index: 60;
+  }
+  .nav-item.has-dropdown:hover .dropdown,
+  .nav-item.has-dropdown:focus-within .dropdown {
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transform: translate(-50%, 0);
+    transition-delay: 0s;
+  }
+  .dropdown ul { list-style: none; margin: 0; padding: var(--space-2); max-height: 340px; overflow-y: auto; scrollbar-gutter: stable; overscroll-behavior: contain; }
+  /* Rounded, slim scrollbar so the scroll container doesn't read as a harsh box. */
+  .dropdown ul { scrollbar-width: thin; scrollbar-color: rgba(0,0,0,0.28) transparent; }
+  .dropdown ul::-webkit-scrollbar { width: 8px; }
+  .dropdown ul::-webkit-scrollbar-track { background: transparent; margin: 8px 2px; }
+  .dropdown ul::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.22); border-radius: 999px; border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  .dropdown ul::-webkit-scrollbar-thumb:hover { background-color: rgba(0,0,0,0.38); }
+  /* Soft fade at the scroll edges so cut-off items look intentional (applied
+     to the list only, so the card's border stays crisp). */
+  .dropdown ul { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); }
+  .dropdown a { display: block; padding: 9px 14px; font-size: 13.5px !important; font-weight: 500;
+    white-space: nowrap; border-bottom: none !important; border-radius: 6px; text-transform: none; }
+  .dropdown a:hover { background: rgba(0, 0, 0, 0.05); border-bottom-color: transparent !important; }
+  .dropdown a[aria-current="page"] { border-bottom: none !important; }
   .cta {
     display: inline-block; background: var(--red-brand); color: #fff; text-decoration: none;
     font-weight: 600; font-size: 15px; padding: 10px 22px; border-radius: var(--radius-pill);
@@ -83,8 +183,9 @@ const isActive = (href: string) =>
   }
   .cta:hover { background: var(--red-deep); color: #fff; box-shadow: var(--shadow-btn-hover); }
   .cta:active { box-shadow: var(--shadow-btn-active); }
-  /* 44px → 52.8px (+20%); width stays auto so the 3:2 aspect ratio holds. */
-  .vision-badge { height: 52.8px; width: auto; object-fit: contain; flex: none; border-radius: 0; }
+  /* Vision 2030 at its natural 3:2 aspect ratio; desktop slot width 92px
+     (mobile ≤900px overrides both dimensions). */
+  .vision-badge { width: 92px; height: auto; object-fit: contain; flex: none; border-radius: 0; }
   .menu-btn { display: none; width: 44px; height: 44px; padding: 0; margin-left: -10px; background: transparent;
     border: 0; color: #111; cursor: pointer; -webkit-tap-highlight-color: transparent;
     transition: opacity var(--dur-fast) var(--ease-standard); }
@@ -103,15 +204,15 @@ const isActive = (href: string) =>
     .desktop-nav, .bar > .cta { display: none; }
     .menu-btn { display: block; }
     /* Two-row header: Row 1 = brand, Row 2 = badge + Menu. */
-    .bar { flex-wrap: wrap; row-gap: 0; padding-top: 0; min-height: 0; }
-    .brand {
+    .site-header .bar { flex-wrap: wrap; row-gap: 0; padding-top: 0; min-height: 0; }
+    .site-header .brand {
       flex: 1 1 100%; margin: 0; gap: 12px;
       min-height: 64px; /* Row 1 height */
     }
-    .brand img { width: 48px; height: 48px; }
+    .site-header .brand img { width: 48px; height: 48px; }
     /* ~14px on typical phones, easing down to ~11px at 320px so the full
        name always fits on one line. */
-    .brand-name { font-size: clamp(11px, 3.6vw, 16px); letter-spacing: 0.02em;
+    .site-header .brand-name { font-size: clamp(11px, 3.6vw, 16px); letter-spacing: 0.02em;
       white-space: nowrap; }
     .brand-name br { display: none; }
     .bar-row2 {
@@ -121,7 +222,7 @@ const isActive = (href: string) =>
         opacity 350ms cubic-bezier(0.4, 0, 0.2, 1);
     }
     /* 34px → 40.8px (+20%); still inside the 68px Row 2. */
-    .bar > .vision-badge { display: block; height: 40.8px; margin: 0; }
+    .bar > .vision-badge { display: block; height: 40.8px; width: auto; margin: 0; }
     .bar > .menu-btn { margin: 0 0 0 -10px; }
     /* Menu on the left, badge on the right (visual order only; DOM unchanged). */
     .bar-row2 > .menu-btn { order: -1; }

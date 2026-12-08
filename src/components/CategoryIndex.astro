@@ -8,10 +8,6 @@ import CategoryIcon from "./CategoryIcon.astro";
 ---
 <section class="section container" id="catalogue" aria-labelledby="catalogue-heading" data-reveal>
   <h2 id="catalogue-heading">Product Categories</h2>
-  <p class="intro">
-    Twenty product categories spanning welding consumables, torches and torch
-    accessories, gas equipment, machines, abrasives, chemicals and safety gear.
-  </p>
   <ol class="grid" data-reveal-group>
     {categories.map((c) => (
       <li>
@@ -24,8 +20,7 @@ import CategoryIcon from "./CategoryIcon.astro";
   </ol>
 </section>
 <style>
-  h2 { color: var(--red-deep); text-transform: uppercase; margin-bottom: var(--space-3); }
-  .intro { margin-bottom: var(--space-6); color: var(--ink-secondary); }
+  h2 { color: var(--red-deep); text-transform: uppercase; margin-bottom: var(--space-6); }
   .grid { list-style: none; margin: 0; padding: 0; display: grid;
     grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
   .tile { display: flex; flex-direction: column; gap: var(--space-2); height: 100%;

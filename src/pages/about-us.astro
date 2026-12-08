@@ -1,0 +1,323 @@
+---
+// about-us.astro — dedicated About Us page. Reuses the approved homepage
+// About Us wording (verbatim), the catalogue Vision & Mission text, and the
+// authentic company photographs (storefront + manager). Layout: photo hero →
+// intro & highlights → photos → Vision/Mission → contact CTA.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+---
+<BaseLayout
+  title="About Us — Oriental Equipments Trading Est."
+  description="Oriental Equipments Trading Est. is a trusted supplier of welding products and industrial supplies in Dammam, Saudi Arabia, serving customers since 2012 with welding consumables, equipment, accessories and safety products."
+>
+  <SiteHeader />
+  <main id="main" tabindex="-1">
+    <section class="au-hero">
+      <img
+        src="/images/hero/hero-grinder.webp"
+        srcset="/images/hero/hero-grinder-m.webp 800w, /images/hero/hero-grinder.webp 1600w"
+        sizes="100vw"
+        width="1600" height="500"
+        alt="" aria-hidden="true"
+        fetchpriority="high" decoding="async"
+      />
+      <div class="au-hero-overlay" aria-hidden="true"></div>
+      <div class="container au-hero-inner">
+        <nav class="au-crumbs" aria-label="Breadcrumb" data-reveal>
+          <a href="/">Home</a><span aria-hidden="true"> / </span><span aria-current="page">About Us</span>
+        </nav>
+        <h1 data-reveal style="--reveal-i:1">About <em>Us</em></h1>
+        <p class="au-hero-sub" data-reveal style="--reveal-i:2">Quality Welding Products, Reliable Solutions for Every Welding.</p>
+      </div>
+    </section>
+
+    <div class="container section au-main">
+      <!-- Intro (left) and storefront photo (right) on desktop; on mobile the
+           photo flows between the intro paragraph and the quote heading -->
+      <div class="au-split">
+        <div class="au-intro" data-reveal>
+          <h2>Who We <span class="accent">Are</span></h2>
+          <p class="au-intro-text">
+            Oriental Equipments Trading Est. is a trusted supplier of welding products and
+            industrial supplies, serving customers since 2012. With a commitment to quality,
+            reliability, and customer satisfaction, we offer a comprehensive range of welding
+            consumables, equipment, accessories, and safety products to meet the diverse
+            requirements of the welding, fabrication, and industrial sectors.
+          </p>
+        </div>
+
+        <figure class="au-storefront" data-reveal style="--reveal-i:1">
+          <img
+            src="/images/about/storefront.webp"
+            alt="Oriental Equipments Trading Est. storefront in Dammam — Arabic and English signage above the shop entrance"
+            width="1179" height="1334" loading="lazy" decoding="async"
+          />
+          <figcaption>Our storefront in Dammam</figcaption>
+        </figure>
+
+        <div class="au-detail" data-reveal style="--reveal-i:2">
+          <h3 class="au-quote-heading">Quality Welding Products, Reliable Solutions for Every Welding.</h3>
+          <ul class="au-points">
+            <li>We deliver quality products for every welding requirement.</li>
+            <li>Comprehensive range of welding consumables and equipment.</li>
+            <li>Reliable supplies for fabrication, construction, and industrial applications.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- From the Sales Manager's Desk — full-width burgundy editorial section -->
+    <section class="desk" aria-labelledby="desk-heading">
+      <div class="container desk-inner">
+        <div class="desk-text">
+          <h2 id="desk-heading" data-reveal>From the Sales Manager&rsquo;s Desk</h2>
+          <p class="desk-greeting" data-reveal style="--reveal-i:1">Dear Valued Customers,</p>
+          <div class="desk-body" data-reveal style="--reveal-i:2">
+            <p>
+              I am proud to share the journey of Oriental Equipments, established in
+              2012 with a vision to serve the welding and industrial sector by
+              providing quality products and dependable service.
+              Since our establishment, we have worked continuously to understand the evolving
+              needs of our customers and provide products that support their welding,
+              fabrication, and industrial requirements. Over the years, we have built our
+              business around a commitment to quality,
+              customer satisfaction, and long-term relationships.
+            </p>
+            <p>
+              At Oriental Equipments, we understand that having access to the right products and
+              reliable supplies is essential for every successful operation. Our extensive
+              product range includes welding electrodes,
+              TIG filler rods, MIG wires,
+              welding machines, torches,
+              accessories, gas-cutting equipment,
+              abrasives, industrial chemicals, and
+              personal protective equipment. We also offer products from
+              recognised brands such as ESAB, ADOR,
+              Kiswel, Lincoln Electric,
+              Böhler and many other brands subject to availability. We believe
+              that customer satisfaction is built through trust,
+              consistent service, and understanding individual requirements.
+              Our aim is not simply to supply products, but to build lasting
+              relationships by providing the right assistance and support to every
+              customer.
+            </p>
+            <p>
+              As we look towards the future, we remain committed to expanding our
+              product range, strengthening our business relationships,
+              and continuously improving our services to meet the changing needs of the welding
+              and industrial sector. The trust and support of our customers have been an
+              important part of our journey since 2012, and we are grateful to
+              everyone who has contributed to our growth. We look forward to continuing this
+              journey and serving our customers with the same dedication and
+              commitment in the years ahead.
+            </p>
+            <p>
+              Thank you for choosing Oriental Equipments Trading Est. as your
+              trusted partner for welding products and industrial solutions.
+            </p>
+          </div>
+          <p class="desk-signature" data-reveal style="--reveal-i:3">
+            <span class="desk-name">Josy George</span>
+            <span class="desk-role">Sales Manager</span>
+            <span class="desk-company">Oriental Equipments Trading Est.</span>
+          </p>
+        </div>
+        <figure class="desk-photo" data-reveal style="--reveal-i:1">
+          <img
+            src="/images/about/josy-george.jpg"
+            alt="Josy George, Sales Manager of Oriental Equipments Trading Est."
+            width="1600" height="1600" loading="lazy" decoding="async"
+          />
+        </figure>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+  <style>
+    /* ----- hero (matches the Our Services / FAQ hero pattern) ----- */
+    .au-hero { position: relative; overflow: hidden; background: #17130f; }
+    .au-hero img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center 30%;
+    }
+    .au-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(20, 15, 11, 0.93) 0%, rgba(20, 15, 11, 0.78) 45%, rgba(20, 15, 11, 0.35) 100%);
+    }
+    .au-hero-inner { position: relative; padding-block: var(--space-10, 64px) var(--space-9, 56px); }
+    .au-crumbs { color: rgba(255, 255, 255, 0.75); font-size: 0.88rem; margin: 0 0 var(--space-3, 16px); }
+    .au-crumbs a { color: rgba(255, 255, 255, 0.85); text-decoration: none; }
+    .au-crumbs a:hover { color: #fff; text-decoration: underline; }
+    .au-hero h1 {
+      color: #fff; margin: 0 0 var(--space-3, 16px);
+      font-size: clamp(1.9rem, 4.6vw, 3.2rem); line-height: 1.1;
+    }
+    .au-hero h1 em { font-style: normal; color: var(--red-brand, #b82020); }
+    .au-hero-sub { color: rgba(255, 255, 255, 0.85); max-width: 56ch; margin: 0; font-size: 1.02rem; }
+
+    /* ----- main ----- */
+    .au-main { padding-top: var(--space-8, 48px); display: grid; gap: var(--space-9, 56px); }
+    .au-intro h2, .au-cta h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(30px, 3.4vw, 44px);
+      font-weight: 800; line-height: 1.12; color: var(--ink, #1f1a17);
+      margin: 0 0 var(--space-4, 24px);
+    }
+    .au-intro h2 .accent, .au-cta h2 .accent { color: var(--red-brand, #b82020); }
+    .au-intro h2::after {
+      content: ""; display: block; width: 96px; height: 5px;
+      border-radius: var(--radius-pill); background: var(--red-brand, #b82020);
+      margin-top: var(--space-3, 16px);
+    }
+    .au-intro-text {
+      color: var(--ink, #1f1a17); font-size: clamp(16px, 1.35vw, 18px);
+      line-height: 1.65; max-width: 72ch; margin: 0 0 var(--space-5, 24px);
+    }
+    .au-points {
+      margin: 0; padding-left: 1.2em;
+      color: var(--ink, #1f1a17); font-size: clamp(15px, 1.2vw, 16.5px); line-height: 1.7;
+    }
+    .au-points li { margin: var(--space-2, 8px) 0; }
+    .au-points li::marker { color: var(--red-brand, #b82020); }
+
+    /* ----- split layout: intro left, storefront right, detail under intro ----- */
+    .au-split {
+      display: grid;
+      grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+      grid-template-areas:
+        "intro photo"
+        "detail photo";
+      grid-template-rows: auto 1fr;
+      gap: 0 var(--space-9, 56px);
+      align-items: start;
+    }
+    .au-intro { grid-area: intro; padding-bottom: var(--space-6, 32px); }
+    .au-detail { grid-area: detail; align-self: end; }
+    .au-storefront { grid-area: photo; margin: 0; position: sticky; top: 96px; }
+    .au-storefront img {
+      width: 100%; height: auto; border-radius: var(--radius-panel);
+      border: 3px solid var(--paper-card, #fff);
+      box-shadow: var(--shadow-card); object-fit: cover;
+    }
+    .au-storefront figcaption {
+      margin-top: var(--space-2, 8px); color: #6b625c; font-size: 0.9rem; text-align: center;
+    }
+
+    /* Quote headline — styled like the homepage manager quote headline */
+    .au-quote-heading {
+      font-family: var(--font-heading);
+      color: var(--red-brand, #b82020);
+      font-size: clamp(20px, 2vw, 26px);
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1.4;
+      margin: 0 0 var(--space-4, 24px);
+    }
+
+    /* ----- CTA ----- */
+    .au-cta {
+      text-align: center; background: var(--paper-card, #fff);
+      border: 1.5px solid var(--line, #e2dbd4); border-radius: var(--radius-panel);
+      padding: var(--space-8, 48px) var(--space-6, 32px); box-shadow: var(--shadow-card);
+    }
+    .au-cta h2::after { display: none; }
+    .au-cta p { color: #4c443f; max-width: 56ch; margin: 0 auto var(--space-5, 24px); line-height: 1.6; }
+    .au-cta-btn {
+      display: inline-block; background: var(--red-brand, #b82020); color: #fff;
+      text-decoration: none; font-weight: 700; font-size: 1rem;
+      padding: 12px 32px; border-radius: 999px; box-shadow: var(--shadow-btn);
+      transition: background-color 150ms ease;
+    }
+    .au-cta-btn:hover { background: var(--red-deep, #9c1a1a); color: #fff; }
+    .au-cta-btn:focus-visible { outline: 3px solid #1f1a17; outline-offset: 2px; }
+
+    /* ----- From the Sales Manager's Desk (burgundy editorial section) ----- */
+    .desk { background: var(--red-deep, #8e1a12); color: #fff; }
+    .desk-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 62fr) minmax(0, 32fr);
+      justify-content: space-between;
+      column-gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+      padding-block: clamp(48px, 6vw, 88px);
+    }
+    .desk-text h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 800; line-height: 1.15; color: #fff;
+      margin: 0 0 var(--space-4, 24px);
+    }
+    .desk-greeting {
+      font-family: var(--font-heading);
+      font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+      font-weight: 600; color: #fff;
+      margin: 0 0 var(--space-5, 24px);
+    }
+    .desk-body p {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: clamp(15px, 1.15vw, 16.5px);
+      line-height: 1.75;
+      margin: 0 0 var(--space-4, 24px);
+      max-width: 68ch;
+    }
+    .desk-body p:last-child { margin-bottom: 0; }
+    .desk-signature {
+      margin: var(--space-6, 32px) 0 0;
+      align-items: flex-end; text-align: right;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .desk-name {
+      font-family: var(--font-heading);
+      font-size: 1.25rem; font-weight: 700; color: #fff;
+    }
+    .desk-role, .desk-company {
+      font-size: 0.92rem; color: rgba(255, 255, 255, 0.85); line-height: 1.4;
+    }
+    .desk-photo { margin: 0; }
+    .desk-photo img {
+      width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+      object-position: center 22%;
+      border-radius: 14px; display: block;
+    }
+    /* Mobile: stack — heading, photo, message, signature. */
+    @media (max-width: 900px) {
+      .desk-inner { grid-template-columns: 1fr; row-gap: var(--space-6, 32px); }
+      .desk-photo { order: 2; max-width: 420px; }
+      .desk-text { order: 1; display: contents; }
+      /* With display:contents the h2 (order 1 default) stays first, the photo
+         (order 2) comes next, then the body/signature groups follow. */
+      .desk-text h2 { order: 1; }
+      .desk-greeting { order: 1; }
+      .desk-body { order: 3; }
+      .desk-signature { order: 4; }
+    }
+
+    /* ----- responsive ----- */
+    @media (max-width: 900px) {
+      .au-hero img { object-position: 72% 30%; }
+      .au-hero-inner { padding-block: 34px 32px; }
+      .au-hero h1 { font-size: clamp(1.75rem, 8.4vw, 2.3rem); }
+      .au-hero-sub { font-size: 0.95rem; }
+      .au-main { padding-top: var(--space-6, 32px); gap: var(--space-7, 40px); }
+      /* Stack like the homepage About section: heading + intro text first,
+         storefront photo below (static, same 400px cap), then the detail
+         points — no side-by-side columns, text uses the full width. */
+      .au-split {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "intro"
+          "photo"
+          "detail";
+        grid-template-rows: auto auto auto;
+        gap: var(--space-6, 32px) 0;
+      }
+      .au-storefront { position: static; top: auto; }
+      .au-storefront img { max-height: 400px; width: 100%; }
+      .au-photos { grid-template-columns: 1fr; }
+      .au-photo img { max-height: 400px; }
+      .au-cta { padding: var(--space-6, 32px) var(--space-4, 16px); }
+    }
+  </style>
+</BaseLayout>
