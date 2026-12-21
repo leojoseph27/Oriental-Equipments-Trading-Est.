@@ -84,7 +84,8 @@ const isActive = (href: string) =>
        branding group intact — the nav shrinks its gaps instead, so the name
        can never bleed into "Home". */
     .site-header .brand { gap: 12px; flex-shrink: 0; }
-    .site-header .brand-name { font-size: 16.5px; font-weight: 600; white-space: nowrap; }
+    /* 16.5px base scaled up 10%. */
+    .site-header .brand-name { font-size: 18.15px; font-weight: 600; white-space: nowrap; }
     /* Wide desktop only (≥1200px, when the 1200px container is actually
        centered with real margins): pull the branding group out past the
        container so it hugs the viewport's left edge (~20px breathing room).
@@ -120,7 +121,8 @@ const isActive = (href: string) =>
       .site-header .desktop-nav a { font-size: 14px; }
       .site-header .brand { gap: 10px; }
       .site-header .brand img { width: 46px; height: 46px; }
-      .site-header .brand-name { font-size: 13.5px; }
+      /* 13.5px base scaled up 10%. */
+      .site-header .brand-name { font-size: 14.85px; }
       .site-header .cta { font-size: 13px; padding: 11px 18px; }
       /* 78px base scaled up 15%. */
       .site-header .vision-badge { width: 89.7px; }
