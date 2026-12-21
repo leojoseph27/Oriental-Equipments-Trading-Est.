@@ -24,9 +24,9 @@ const isActive = (href: string) =>
 ---
 <header class="site-header">
   <div class="container bar">
-    <a class="brand" href="/" aria-label="Oriental Equipments Trading Est. — home">
+    <a class="brand" href="/" aria-label="Oriental Equipments — home">
       <img src="/images/logo/oriental-logo.png" alt="Oriental Equipments Trading Est. logo" width="44" height="44" />
-      <span class="brand-name">Oriental Equipments<br /> Trading Est.</span>
+      <span class="brand-name">Oriental Equipments</span>
     </a>
     <nav class="desktop-nav" aria-label="Main">
       {nav.map((n) =>
@@ -85,7 +85,6 @@ const isActive = (href: string) =>
        can never bleed into "Home". */
     .site-header .brand { gap: 12px; flex-shrink: 0; }
     .site-header .brand-name { font-size: 16.5px; font-weight: 600; white-space: nowrap; }
-    .site-header .brand-name br { display: none; }
     /* Wide desktop only (≥1200px, when the 1200px container is actually
        centered with real margins): pull the branding group out past the
        container so it hugs the viewport's left edge (~20px breathing room).
@@ -101,13 +100,16 @@ const isActive = (href: string) =>
     .site-header .desktop-nav { gap: clamp(18px, 1.6vw, 22px); }
     .site-header .desktop-nav a { font-size: 14.5px; white-space: nowrap; }
     /* Compact quote button (~46px tall), vertically centred by the flex row.
-       The extra right margin shifts the whole nav + button group leftwards
-       while the Vision 2030 badge stays pinned at the far right (the brand's
-       margin-right:auto absorbs the freed space on its own side). */
-    .site-header .cta { font-size: 13.5px; padding: 12px 22px; white-space: nowrap; margin-right: 48px; }
-    /* Vision 2030 in its own right-aligned slot: 90px width, natural aspect
-       ratio via height:auto — no transforms or fixed margins. */
-    .site-header .vision-badge { width: 90px; height: auto; margin-right: 0; transform: none; }
+       The 32px left margin is the deliberate gap between "Search" and the
+       button; the extra right margin shifts the whole nav + button group
+       leftwards while the Vision 2030 badge stays pinned at the far right
+       (the brand's margin-right:auto absorbs the freed space on its own
+       side). */
+    .site-header .cta { font-size: 13.5px; padding: 12px 22px; white-space: nowrap; margin-left: 32px; margin-right: 48px; }
+    /* Vision 2030 in its own right-aligned slot: 103.5px width (90px base
+       scaled up 15%), natural aspect ratio via height:auto — no transforms
+       or fixed margins. */
+    .site-header .vision-badge { width: 103.5px; height: auto; margin-right: 0; transform: none; }
     /* Narrow desktop (901–1500px): tighten gaps and step the brand down so
        all nine nav items + button fit the 1200px container without overlap.
        The full-size row measures ~1313px of content, so anything narrower
@@ -120,7 +122,8 @@ const isActive = (href: string) =>
       .site-header .brand img { width: 46px; height: 46px; }
       .site-header .brand-name { font-size: 13.5px; }
       .site-header .cta { font-size: 13px; padding: 11px 18px; }
-      .site-header .vision-badge { width: 78px; }
+      /* 78px base scaled up 15%. */
+      .site-header .vision-badge { width: 89.7px; }
     }
   }
   .bar-row2 { display: contents; }

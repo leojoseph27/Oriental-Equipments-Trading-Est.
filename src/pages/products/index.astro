@@ -13,16 +13,11 @@ import CategoryIcon from "../../components/CategoryIcon.astro";
   <SiteHeader />
   <main id="main" tabindex="-1" class="container section page-top">
     <Breadcrumbs trail={[{ label: "Home", href: "/" }, { label: "Products" }]} />
-    <h1>Product Catalogue</h1>
-    <p class="intro">
-      Twenty product categories covering welding consumables, torches and torch
-      accessories, gas equipment, machines, abrasives, chemicals and safety gear.
-      Select a category to see its products with
-      AWS classifications, model numbers and sizes as printed in the company catalogue.
-    </p>
+    <h1>Product Categories</h1>
 
     <form class="searchbar" action="/search" method="get" role="search">
-      <label class="spec" for="q">Search the catalogue</label>
+      <!-- Label kept for screen readers only; no visible text per design. -->
+      <label class="visually-hidden" for="q">Search the catalogue</label>
       <div class="row">
         <input id="q" name="q" type="search" placeholder="e.g. E7018, 24KD, gouging rod…" autocomplete="off" />
         <button type="submit">Search</button>
@@ -46,8 +41,9 @@ import CategoryIcon from "../../components/CategoryIcon.astro";
 <style>
   h1 { color: var(--red-deep); text-transform: uppercase; }
   .intro { color: var(--ink-secondary); max-width: 70ch; }
-  .searchbar { margin: var(--space-6) 0 var(--space-8); max-width: 560px; }
-  .searchbar label { display: block; margin-bottom: var(--space-2); }
+  /* ~40px total gap to the H1 (label removed per design): the global heading
+     margin-bottom is 24px, so the form adds 16px on top of it. */
+  .searchbar { margin: 16px 0 var(--space-8); max-width: 560px; }
   .row { display: flex; gap: var(--space-2); flex-wrap: wrap; }
   input { flex: 1 1 160px; min-width: 0; font: inherit; padding: 10px 12px; border: var(--line-weight) solid var(--line);
     background: var(--paper-card); color: var(--ink); border-radius: var(--radius-input);
