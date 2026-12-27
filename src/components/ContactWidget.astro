@@ -2,7 +2,8 @@
 // ContactWidget — global floating contact rail (phone / WhatsApp / email) with
 // a collapsible "Get a Call Back" panel. Replaces the standalone WhatsApp
 // button. WhatsApp destination, phone numbers and email are the existing
-// company contacts; submission reuses the mailto adapter (src/scripts/enquiry.ts).
+// company contacts; submission posts to /api/send-enquiry (Resend delivery)
+// via the shared adapter (src/scripts/enquiry.ts).
 ---
 <div class="cw" id="contact-widget">
   <!-- Callback panel -->
@@ -488,7 +489,7 @@
 </style>
 
 <script>
-  import { sendEnquiry, COMPANY_EMAIL } from '../scripts/enquiry';
+  import { submitEnquiry, COMPANY_EMAIL } from '../scripts/enquiry';
 
   const widget = document.getElementById('contact-widget')!;
   const panel = document.getElementById('cw-panel')!;
@@ -726,7 +727,7 @@
   }
 
   let lastMailSubmit = 0;
-  mailForm.addEventListener('submit', (e) => {
+  mailForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     mailStatus.hidden = true;
     let firstBad: HTMLElement | null = null;
@@ -743,23 +744,24 @@
     lastMailSubmit = now;
 
     mailSubmitBtn.disabled = true;
-    const fullPhone = `${(document.getElementById('cwm-code') as HTMLSelectElement).value} ${mailFields.phone.value.trim()}`;
-    const result = sendEnquiry('Website email enquiry', [
-      `Name: ${mailFields.name.value.trim()}`,
-      `Phone: ${fullPhone}`,
-      `Email: ${mailFields.email.value.trim()}`,
-      '',
-      mailFields.message.value.trim(),
-      '',
-      'Sent from the "Email Us" contact widget.',
-    ]);
+    mailStatus.textContent = 'Sending your enquiry…';
+    mailStatus.className = 'info';
+    mailStatus.hidden = false;
+    const fullPhone = `${(document.getElementById('cwm-code') as HTMLSelectElement).value} ${mailFields.phone.value.trim()}`.trim();
+    const result = await submitEnquiry('email-enquiry', {
+      name: mailFields.name.value.trim(),
+      email: mailFields.email.value.trim(),
+      phone: fullPhone,
+      message: mailFields.message.value.trim(),
+    });
     mailSubmitBtn.disabled = false;
 
-    if (result.kind === 'mailto') {
-      mailStatus.textContent = 'Validation passed. Your email application should now open with the enquiry pre-filled — please press send there. This website cannot confirm whether the email was actually sent.';
+    if (result.ok) {
+      mailStatus.textContent = 'Your enquiry has been sent to our team. We will get back to you shortly — thank you.';
       mailStatus.className = 'info';
+      mailForm.reset();
     } else {
-      mailStatus.textContent = `Your enquiry is too long for an automatic email draft. Please email ${COMPANY_EMAIL} directly with the details above.`;
+      mailStatus.textContent = result.error;
       mailStatus.className = 'error';
     }
     mailStatus.hidden = false;
@@ -818,7 +820,7 @@
   }
 
   let lastSubmit = 0;
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     status.hidden = true;
     let firstBad: HTMLInputElement | null = null;
@@ -835,21 +837,23 @@
     lastSubmit = now;
 
     submitBtn.disabled = true;
-    const result = sendEnquiry('Call back request', [
-      `Name: ${fields.name.value.trim()}`,
-      `Phone: ${fields.phone.value.trim()}`,
-      `Email: ${fields.email.value.trim()}`,
-      fields.message.value.trim() && `Message: ${fields.message.value.trim()}`,
-      '',
-      'Sent from the "Get a Call Back" widget.',
-    ]);
+    status.textContent = 'Sending your request…';
+    status.className = 'info';
+    status.hidden = false;
+    const result = await submitEnquiry('callback', {
+      name: fields.name.value.trim(),
+      email: fields.email.value.trim(),
+      phone: fields.phone.value.trim(),
+      message: fields.message.value.trim(),
+    });
     submitBtn.disabled = false;
 
-    if (result.kind === 'mailto') {
-      status.textContent = 'Validation passed. Your email application should now open with the request pre-filled — please press send there. This website cannot confirm whether the email was actually sent.';
+    if (result.ok) {
+      status.textContent = 'Your call back request has been sent to our team. We will contact you shortly — thank you.';
       status.className = 'info';
+      form.reset();
     } else {
-      status.textContent = `Your request is too long for an automatic email draft. Please email ${COMPANY_EMAIL} directly with the details above.`;
+      status.textContent = result.error;
       status.className = 'error';
     }
     status.hidden = false;

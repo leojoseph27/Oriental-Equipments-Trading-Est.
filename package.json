@@ -15,7 +15,9 @@
     "catalog:render": "node scripts/render-catalog-pages.mjs"
   },
   "dependencies": {
-    "astro": "^7.4.2"
+    "@astrojs/vercel": "^12.0.3",
+    "astro": "^7.4.2",
+    "resend": "^6.51.2"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

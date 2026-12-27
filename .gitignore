@@ -38,3 +38,6 @@ test-results/
 # (site images live in public/images and are NOT affected)
 /*.png
 /pdf_text.txt
+
+# vercel build output
+.vercel/

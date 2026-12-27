@@ -3,7 +3,8 @@
 // button. Buttons carry data-quote-* attributes (see ProductCard); the script
 // reads them on every open, so the dialog never shows a previous product.
 // Their href (/contact/?product=…) stays as the no-JavaScript fallback.
-// Submission uses the documented mailto adapter (src/scripts/enquiry.ts).
+// Submission posts to /api/send-enquiry (Resend delivery) via the shared
+// adapter in src/scripts/enquiry.ts.
 ---
 <dialog id="quote-modal" class="qm" aria-labelledby="qm-title" aria-describedby="qm-intro">
   <form id="qm-form" class="qm-form" novalidate>
@@ -99,7 +100,7 @@
   @keyframes qm-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
 </style>
 <script>
-  import { sendEnquiry, COMPANY_EMAIL } from '../scripts/enquiry';
+  import { submitEnquiry, COMPANY_EMAIL } from '../scripts/enquiry';
 
   const dialog = document.getElementById('quote-modal') as HTMLDialogElement | null;
   const form = document.getElementById('qm-form') as HTMLFormElement | null;
@@ -176,7 +177,7 @@
       opener?.focus({ preventScroll: true });
     });
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (busy) return;
       let first: HTMLInputElement | null = null;
@@ -187,35 +188,26 @@
       if (first) { setStatus('Please complete the required fields highlighted above.', 'error'); first.focus(); return; }
 
       busy = true; submit.disabled = true; submit.setAttribute('aria-busy', 'true');
+      setStatus('Sending your enquiry…');
       const v = (id: string) => input(id).value.trim();
-      const label = product.value;
-      try {
-        const result = sendEnquiry(`Quote request — ${label || 'product enquiry'}`, [
-          `Name: ${v('name')}`,
-          `Email: ${v('email')}`,
-          `Mobile: ${v('phone')}`,
-          `Company: ${v('company')}`,
-          `Product: ${current.name}`,
-          current.code && `Product code: ${current.code}`,
-          current.category && `Category: ${current.category}`,
-          current.id && `Catalogue reference: ${current.id}`,
-          `Page: ${location.href}`,
-          '',
-          'Requirement:',
-          message.value.trim() || '(not specified)',
-        ]);
-        if (result.kind === 'mailto') {
-          setStatus('Your email application should now open with this enquiry pre-filled. Please press send there to complete your request — the website cannot confirm delivery on its own.');
-        } else {
-          copy.value = result.body; copy.hidden = false;
-          setStatus(`Your requirement is too long for an automatic email draft. Please copy the text below into a new email to ${COMPANY_EMAIL}.`);
-        }
-      } catch {
-        setStatus(`Your email application could not be opened. Please email ${COMPANY_EMAIL} directly with your enquiry.`, 'error');
-      } finally {
-        // Brief lock so a double-click cannot open two drafts.
-        setTimeout(() => { busy = false; submit.disabled = false; submit.removeAttribute('aria-busy'); }, 1500);
+      const result = await submitEnquiry('quote-modal', {
+        name: v('name'),
+        email: v('email'),
+        phone: v('phone'),
+        company: v('company'),
+        product: current.name,
+        productCode: current.code,
+        category: current.category,
+        catalogueRef: current.id,
+        message: message.value.trim(),
+      });
+      if (result.ok) {
+        setStatus('Your enquiry has been sent to our sales team. We will get back to you shortly — thank you.');
+        form.reset();
+      } else {
+        setStatus(result.error, 'error');
       }
+      busy = false; submit.disabled = false; submit.removeAttribute('aria-busy');
     });
   }
 </script>

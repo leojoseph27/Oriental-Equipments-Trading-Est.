@@ -1,10 +1,8 @@
 // quote.ts — enquiry form behaviour: validation, product pre-fill, and the
-// mailto submission adapter. The transport is isolated in submitEnquiry() so a
-// hosted provider can replace it later without touching the form logic.
-// No data is stored or sent anywhere except the visitor's own email application.
+// submission adapter. Enquiries POST to /api/send-enquiry, which delivers via
+// Resend server-side (src/lib/email.ts) — the API key never reaches the browser.
 
 const COMPANY_EMAIL = 'orientaltradest@gmail.com';
-const MAX_MAILTO = 1800; // conservative usable length for mailto URLs
 
 interface Inquiry {
   name: string; email: string; company: string; phone: string;
@@ -113,38 +111,36 @@ if (form) {
   }
   prefill();
 
-  // ---- mailto submission adapter (production provider replaces this function) ----
-  function buildBody(q: Inquiry): string {
-    return [
-      `Name: ${q.name}`,
-      q.company && `Company: ${q.company}`,
-      `Email: ${q.email}`,
-      q.phone && `Phone: ${q.phone}`,
-      q.category && `Category: ${q.category}`,
-      q.product && `Product: ${q.product}`,
-      q.quantity && `Quantity: ${q.quantity}`,
-      '',
-      'Enquiry:',
-      q.message,
-    ].filter((l) => l !== false && l !== '').join('\r\n');
-  }
-
-  function submitEnquiry(q: Inquiry): void {
-    const subject = `Product enquiry — ${q.product || q.category || 'general'}`;
-    const body = buildBody(q);
-    const url = `mailto:${COMPANY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    if (url.length <= MAX_MAILTO) {
-      status.hidden = true;
-      copywrap.hidden = true;
-      location.href = url;
-      status.textContent = 'Validation passed. Your email application should now open with the enquiry pre-filled — please review and press send there. This website cannot confirm whether the email was actually sent or received.';
-      status.hidden = false;
-    } else {
-      // Honest fallback for long enquiries: never truncate silently.
-      copyBox.value = body;
-      copywrap.hidden = false;
-      status.textContent = 'Validation passed. Your enquiry is too long for an automatic email draft, so the full text is provided below — copy it into a new email to orientaltradest@gmail.com.';
-      status.hidden = false;
+  // ---- submission adapter: POST to the server endpoint (Resend delivery) ----
+  async function submitEnquiry(q: Inquiry): Promise<void> {
+    status.hidden = true;
+    copywrap.hidden = true;
+    const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.setAttribute('aria-busy', 'true'); }
+    status.textContent = 'Sending your enquiry…';
+    status.hidden = false;
+    try {
+      const res = await fetch('/api/send-enquiry', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          kind: 'quote',
+          name: q.name, email: q.email, phone: q.phone, company: q.company,
+          category: q.category, product: q.product, quantity: q.quantity,
+          message: q.message, page: location.href,
+        }),
+      });
+      const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+      if (res.ok && data?.ok) {
+        status.textContent = 'Your enquiry has been sent to our sales team. We will get back to you shortly — thank you.';
+        form.reset();
+      } else {
+        status.textContent = data?.error || `Your enquiry could not be sent. Please try again, or email ${COMPANY_EMAIL} directly. Your entered details are preserved below.`;
+      }
+    } catch {
+      status.textContent = `A network problem prevented sending. Please try again, or email ${COMPANY_EMAIL} directly. Your entered details are preserved below.`;
+    } finally {
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.removeAttribute('aria-busy'); }
     }
   }
 
@@ -157,6 +153,6 @@ if (form) {
       return;
     }
     const q = Object.fromEntries(fields.map((id) => [id, el(id).value.trim()])) as unknown as Inquiry;
-    submitEnquiry(q);
+    void submitEnquiry(q);
   });
 }
