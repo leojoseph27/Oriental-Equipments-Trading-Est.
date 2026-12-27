@@ -52,7 +52,6 @@ import { products } from "../data/catalog";
           width="1721" height="914" decoding="async" aria-hidden="true" data-hero-slide
         />
       </div>
-      <div class="hero-scrim" aria-hidden="true"></div>
       <div class="container hero-content">
         <h1 id="hero-heading">Your Trusted Partner for Welding Products &amp; Industrial Solutions</h1>
         <p class="support">
@@ -272,8 +271,8 @@ import { products } from "../data/catalog";
   @media (prefers-reduced-motion: reduce) {
     .hero-img { transition: none; }
   }
-  .hero-scrim { position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(28, 24, 25, 0.55) 0%, rgba(28, 24, 25, 0.82) 78%); }
+  /* Dark scrim overlay removed by design request — slideshow images show at
+     full brightness. Text readability relies on the white-on-image contrast. */
   .support { color: #e9e5e2; font-size: 18px; max-width: 58ch; margin-bottom: var(--space-6); }
   .actions { display: flex; gap: var(--space-3); flex-wrap: wrap; }
   .hero-meta { margin: var(--space-5) 0 0; color: #cbc4c1; }
