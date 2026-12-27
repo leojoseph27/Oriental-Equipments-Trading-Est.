@@ -255,17 +255,18 @@ import { products } from "../data/catalog";
   .hero .hero-meta { animation-delay: 300ms; }
   .hero-media { position: absolute; inset: 0; overflow: hidden;
     animation: hero-settle 2400ms var(--ease-out) both; }
-  /* Soft light gradient behind the left-side text (replaces the removed dark
-     scrim). Strongest at the far left, fully transparent just past centre —
-     the right side of every slideshow image stays untouched and vivid.
+  /* Subtle dark-neutral gradient ONLY behind the left-side text area — very
+     low opacity so it reads as gentle contrast, not a dark overlay, and it
+     disappears before the centre/right so every slide stays vivid (including
+     the red diagonal graphic, which is part of the hero image itself).
      Applied via pseudo-element so it covers all slides with no extra markup. */
   .hero-media::before { content: ""; position: absolute; inset: 0; z-index: 3;
     pointer-events: none;
     background: linear-gradient(90deg,
-      rgba(246, 244, 241, 0.94) 0%,
-      rgba(246, 244, 241, 0.82) 28%,
-      rgba(246, 244, 241, 0.45) 45%,
-      rgba(246, 244, 241, 0) 58%); }
+      rgba(17, 14, 13, 0.42) 0%,
+      rgba(17, 14, 13, 0.28) 28%,
+      rgba(17, 14, 13, 0.12) 45%,
+      rgba(17, 14, 13, 0) 55%); }
   @keyframes hero-settle {
     from { transform: scale(1.035); }
     to { transform: scale(1); }
@@ -337,14 +338,14 @@ import { products } from "../data/catalog";
     .contact .map-frame { height: 300px; border-radius: var(--radius-card, 14px); }
     .hero { min-height: 72svh; }
     .hero-img { object-position: 78% 15%; }
-    /* Mobile: text spans the full width, so the light gradient turns vertical
-       — strongest at the bottom (behind the text), transparent above, leaving
-       the upper image area bright. No dark full-screen overlay. */
+    /* Mobile: text spans the full width, so the gradient turns vertical —
+       subtle dark-neutral at the bottom (behind the text), gone above, so the
+       upper image area and its colours stay untouched. */
     .hero-media::before {
       background: linear-gradient(180deg,
-        rgba(246, 244, 241, 0) 30%,
-        rgba(246, 244, 241, 0.45) 58%,
-        rgba(246, 244, 241, 0.85) 100%);
+        rgba(17, 14, 13, 0) 30%,
+        rgba(17, 14, 13, 0.14) 58%,
+        rgba(17, 14, 13, 0.42) 100%);
     }
   }
 </style>
