@@ -246,13 +246,26 @@ import { products } from "../data/catalog";
   }
   .hero-content { position: relative; z-index: 1; padding-block: var(--space-10) var(--space-8); width: 100%; }
   .hero h1 { color: #fff; font-size: clamp(36px, 6vw, 58px); max-width: 22ch; margin-bottom: var(--space-4);
+    text-shadow: 0 1px 2px rgba(28, 24, 25, 0.55), 0 2px 12px rgba(28, 24, 25, 0.35);
     animation: hero-rise var(--dur-reveal) var(--ease-out) both; }
+  .hero .support { text-shadow: 0 1px 2px rgba(28, 24, 25, 0.55), 0 2px 10px rgba(28, 24, 25, 0.3); }
   .hero .support, .hero .actions, .hero .hero-meta { animation: hero-rise var(--dur-reveal) var(--ease-out) both; }
   .hero .support { animation-delay: 100ms; }
   .hero .actions { animation-delay: 200ms; }
   .hero .hero-meta { animation-delay: 300ms; }
   .hero-media { position: absolute; inset: 0; overflow: hidden;
     animation: hero-settle 2400ms var(--ease-out) both; }
+  /* Soft light gradient behind the left-side text (replaces the removed dark
+     scrim). Strongest at the far left, fully transparent just past centre —
+     the right side of every slideshow image stays untouched and vivid.
+     Applied via pseudo-element so it covers all slides with no extra markup. */
+  .hero-media::before { content: ""; position: absolute; inset: 0; z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(90deg,
+      rgba(246, 244, 241, 0.94) 0%,
+      rgba(246, 244, 241, 0.82) 28%,
+      rgba(246, 244, 241, 0.45) 45%,
+      rgba(246, 244, 241, 0) 58%); }
   @keyframes hero-settle {
     from { transform: scale(1.035); }
     to { transform: scale(1); }
@@ -324,5 +337,14 @@ import { products } from "../data/catalog";
     .contact .map-frame { height: 300px; border-radius: var(--radius-card, 14px); }
     .hero { min-height: 72svh; }
     .hero-img { object-position: 78% 15%; }
+    /* Mobile: text spans the full width, so the light gradient turns vertical
+       — strongest at the bottom (behind the text), transparent above, leaving
+       the upper image area bright. No dark full-screen overlay. */
+    .hero-media::before {
+      background: linear-gradient(180deg,
+        rgba(246, 244, 241, 0) 30%,
+        rgba(246, 244, 241, 0.45) 58%,
+        rgba(246, 244, 241, 0.85) 100%);
+    }
   }
 </style>
